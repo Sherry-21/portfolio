@@ -94,8 +94,8 @@ export function Navbar() {
 
       <div className="nav-right-actions">
         <a
-          href={PROFILE_DATA.cvUrl}
-          download="antonio_ryanlie_resume.pdf"
+          href={PROFILE_DATA.cvDownloadUrl}
+          download="Resume-Antonio-Ryanlie.pdf"
           className="nav-gold-cta"
         >
           Download CV

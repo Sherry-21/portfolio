@@ -54,8 +54,8 @@ export function CvPreviewModal({ dialogRef }: CvPreviewModalProps) {
           </div>
           <div className="cv-modal-actions">
             <a
-              href={PROFILE_DATA.cvUrl}
-              download="antonio_ryanlie_resume.pdf"
+              href={PROFILE_DATA.cvDownloadUrl}
+              download="Resume-Antonio-Ryanlie.pdf"
               className="btn-gold-sm"
             >
               Download PDF
