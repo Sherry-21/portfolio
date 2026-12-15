@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { PROFILE_DATA } from "@/data/portfolioData";
 import { smoothScrollToSection } from "@/utils/smoothScroll";
+import { CvDownloadButton } from "@/components/ui/CvDownloadButton";
 
 const NAV_ITEMS = [
   { id: "about", label: "About" },
@@ -93,13 +93,11 @@ export function Navbar() {
       </nav>
 
       <div className="nav-right-actions">
-        <a
-          href={PROFILE_DATA.cvDownloadUrl}
-          download="Resume-Antonio-Ryanlie.pdf"
+        <CvDownloadButton
           className="nav-gold-cta"
-        >
-          Download CV
-        </a>
+          idleLabel="Download CV"
+          loadingLabel="Preparing CV..."
+        />
       </div>
     </header>
   );

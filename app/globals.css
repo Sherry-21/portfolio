@@ -1666,28 +1666,285 @@ body {
 .btn-gold-sm {
   padding: 8px 16px;
   border-radius: var(--radius-pill);
-  background: var(--gold-primary);
+  background-color: var(--gold-primary);
   color: #09090b;
   font-size: 0.78rem;
   font-weight: 700;
   text-decoration: none;
+  border: 1px solid var(--gold-primary);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-gold-sm:hover:not(:disabled) {
+  background-color: var(--gold-champagne);
+  border-color: var(--gold-champagne);
 }
 
 .btn-outline-sm {
   padding: 8px 14px;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.06);
+  background-color: rgba(255, 255, 255, 0.06);
   border: 1px solid var(--border-subtle);
   color: var(--text-ivory);
   font-size: 0.78rem;
   cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-outline-sm:hover {
+  border-color: var(--gold-border);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.cv-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.cv-action-btn:disabled,
+.cv-action-btn.is-loading {
+  opacity: 0.88;
+  cursor: progress;
+}
+
+.cv-btn-spinner {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2px solid rgba(212, 175, 55, 0.28);
+  border-top-color: currentColor;
+  flex-shrink: 0;
+}
+
+.cv-modal-stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #0b0b0e;
+  min-height: 0;
 }
 
 .cv-modal-iframe {
   flex: 1;
   width: 100%;
   border: none;
-  background: #fff;
+  background-color: #ffffff;
+}
+
+/* Obsidian & Gold Modal Loading Panel */
+.cv-loading-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 28px;
+  gap: 10px;
+  background-color: #0b0b0e;
+}
+
+.cv-loading-emblem {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background-color: #141418;
+  border: 1px solid var(--gold-border);
+  color: var(--gold-champagne);
+  display: grid;
+  place-items: center;
+  margin-bottom: 10px;
+}
+
+.cv-loading-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid rgba(212, 175, 55, 0.16);
+  border-top-color: var(--gold-primary);
+}
+
+.cv-loading-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+}
+
+.cv-loading-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-ivory);
+}
+
+.cv-loading-desc {
+  max-width: 380px;
+  font-size: 0.88rem;
+  color: var(--text-stone);
+  line-height: 1.6;
+}
+
+.cv-retry-btn {
+  margin-top: 10px;
+}
+
+/* Shared Gold Indeterminate Progress Rail */
+.cv-progress-rail {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  background-color: #1f1f24;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.cv-loading-rail {
+  max-width: 240px;
+  margin-top: 12px;
+}
+
+.cv-progress-bar {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 42%;
+  background-color: var(--gold-primary);
+  transform: translate3d(-100%, 0, 0);
+}
+
+/* Floating Obsidian & Gold Download Status Toast */
+.cv-status-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 10000;
+  width: min(calc(100vw - 32px), 340px);
+  padding: 14px 16px;
+  border-radius: 14px;
+  background-color: #101014;
+  border: 1px solid var(--gold-border);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.82);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cv-status-toast.is-error {
+  border-color: rgba(220, 88, 88, 0.55);
+}
+
+.cv-toast-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cv-toast-indicator {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #171612;
+  border: 1px solid var(--gold-border);
+  color: var(--gold-champagne);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.cv-status-toast.is-error .cv-toast-indicator {
+  border-color: rgba(220, 88, 88, 0.55);
+  color: #f3a6a6;
+}
+
+.cv-gold-spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(212, 175, 55, 0.24);
+  border-top-color: var(--gold-primary);
+}
+
+.cv-toast-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.cv-toast-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  color: var(--gold-primary);
+}
+
+.cv-status-toast.is-error .cv-toast-eyebrow {
+  color: #f3a6a6;
+}
+
+.cv-toast-text {
+  font-size: 0.8rem;
+  color: var(--text-ivory);
+  line-height: 1.4;
+}
+
+.cv-toast-dismiss {
+  background-color: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.15rem;
+  line-height: 1;
+  padding: 2px 4px;
+  cursor: pointer;
+}
+
+.cv-toast-dismiss:hover {
+  color: var(--text-ivory);
+}
+
+/* Opt-in Motion Only (Modern Web Guidance: motion) */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes cv-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes cv-slide-bar {
+    0% {
+      transform: translate3d(-110%, 0, 0);
+    }
+    100% {
+      transform: translate3d(250%, 0, 0);
+    }
+  }
+
+  .cv-btn-spinner,
+  .cv-gold-spinner,
+  .cv-loading-ring {
+    animation: cv-spin 0.85s linear infinite;
+  }
+
+  .cv-progress-bar {
+    animation: cv-slide-bar 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-progress-bar {
+    width: 100%;
+    transform: none;
+  }
 }
 
 /* ==========================================================================

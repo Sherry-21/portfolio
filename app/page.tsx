@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AmbientBackground } from "@/components/layout/AmbientBackground";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { HeroSection } from "@/components/sections/HeroSection";
@@ -13,14 +13,19 @@ import { initSpeedCappedSmoothScroll } from "@/utils/smoothScroll";
 
 export default function HomePage() {
   const cvDialogRef = useRef<HTMLDialogElement>(null);
+  const [isCvModalOpen, setIsCvModalOpen] = useState(false);
 
   useEffect(() => {
     return initSpeedCappedSmoothScroll();
   }, []);
 
-  const handleOpenCvModal = () => {
-    cvDialogRef.current?.showModal();
-  };
+  const handleOpenCvModal = useCallback(() => {
+    setIsCvModalOpen(true);
+  }, []);
+
+  const handleCloseCvModal = useCallback(() => {
+    setIsCvModalOpen(false);
+  }, []);
 
   return (
     <>
@@ -35,7 +40,11 @@ export default function HomePage() {
         <ContactFooter />
       </main>
 
-      <CvPreviewModal dialogRef={cvDialogRef} />
+      <CvPreviewModal
+        dialogRef={cvDialogRef}
+        isOpen={isCvModalOpen}
+        onClose={handleCloseCvModal}
+      />
     </>
   );
 }

@@ -34,7 +34,7 @@ export async function GET(request: NextRequest) {
     return Response.json(
       {
         error:
-          "Neon Object Storage is not configured. Set AWS_ENDPOINT_URL_S3, AWS_ACCESS_KEY_ID, and AWS_SECRET_ACCESS_KEY.",
+          "Storage is not configured. Set AWS_ENDPOINT_URL_S3, AWS_ACCESS_KEY_ID, and AWS_SECRET_ACCESS_KEY.",
       },
       { status: 503 }
     );
