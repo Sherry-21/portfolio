@@ -59,7 +59,7 @@ export const PROFILE_DATA = {
   headlineAccent: "Resilient Systems",
   headlineBottom: "With Precision.",
   bio: "I am a passionate software engineer and enthusiastic fast learner, eager to explore new technologies and tackle complex problems through innovative, effective solutions. I can make anything happen.",
-  email: "antonioryanlie21@gmail.com",
+  email: "antonioryanlie23@gmail.com",
   phone: "085311169058",
   whatsappUrl: "https://wa.me/6285311169058",
   linkedinUrl: "https://www.linkedin.com/in/antonio-ryanlie/",
